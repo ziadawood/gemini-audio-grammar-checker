@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Gemini Audio Grammar</h1>
+    
+    <div class="recording-section">
+      <button id="recordBtn" class="btn record-btn">
+        <span class="icon">🎤</span>
+        Start Recording
+      </button>
+      <div id="recordingStatus" class="status hidden">Recording...</div>
+    </div>
+
+    <div class="transcript-section">
+      <h3>Transcript</h3>
+      <textarea id="transcript" placeholder="Your transcribed text will appear here..." readonly></textarea>
+    </div>
+
+    <div class="actions-section">
+      <button id="analyzeBtn" class="btn analyze-btn" disabled>
+        Analyze Grammar
+      </button>
+      <button id="copyBtn" class="btn copy-btn" disabled>
+        Copy to Clipboard
+      </button>
+    </div>
+
+    <div id="results" class="results-section hidden">
+      <h3>Analysis Results</h3>
+      <div id="corrections" class="corrections"></div>
+      <div id="suggestions" class="suggestions"></div>
+    </div>
+
+    <div class="settings-section">
+      <label>
+        <input type="checkbox" id="autoAnalyze">
+        Auto-analyze after transcription
+      </label>
+    </div>
+  </div>
+
+  <script src="../utils/audioRecorder.js"></script>
+  <script src="../utils/geminiClient.js"></script>
+  <script src="../utils/grammarChecker.js"></script>
+  <script src="../utils/storage.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
